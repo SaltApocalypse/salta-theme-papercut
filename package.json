@@ -1,6 +1,6 @@
 {
   "name": "@salta/theme-papercut",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "TeririBlocks 浅色主题 / Visual Design System（基于 Tailwind CSS v4 + daisyUI 5）",
   "type": "module",
   "exports": {
@@ -24,7 +24,11 @@
   "files": ["src", "dist"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev": "vite --config gallery/vite.config.ts",
+    "gallery": "pnpm dev",
+    "build:gallery": "tsc -p gallery/tsconfig.json && vite build --config gallery/vite.config.ts",
+    "test:gallery": "pnpm build:gallery && playwright test --config gallery/playwright.config.ts"
   },
   "keywords": ["theme", "tailwindcss", "daisyui", "teriri"],
   "license": "MIT",
@@ -35,12 +39,17 @@
     "tailwindcss": "^4"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.19.5",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "daisyui": "^5.7.20",
+    "lucide-react": "1.33.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tailwindcss": "^4.3.3",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "vite": "8.4.4"
   }
 }

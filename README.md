@@ -11,7 +11,7 @@ TeririBlocks 主题同人游戏视觉设计系统（浅色 / 深色，基于 **T
 ```json
 {
   "dependencies": {
-    "@salta/theme-papercut": "github:SaltApocalypse/salta-theme-papercut"
+    "@salta/theme-papercut": "github:SaltApocalypse/salta-theme-papercut#v0.4.0"
   }
 }
 ```
@@ -110,3 +110,13 @@ salta-theme-papercut/
 │   └── theme.ts      # 主题统一出口 { id, name, components }
 └── tsconfig(.build).json
 ```
+
+## 本地 UI Gallery
+
+在本仓库执行 `pnpm install --frozen-lockfile` 和 `pnpm gallery`（或 `pnpm dev`），打开 [Gallery](http://localhost:5177/)。可预览全部 9 个组件和主题色。打开 [Panel](http://localhost:5177/#Panel) 调整纸张层叠、倾斜与胶带，使用 Dark theme 对照明暗主题。
+
+按 `/` 搜索组件，用 Enter 打开首项。修改控件即可查看对应的 JSX，点击 Reset 恢复示例初始状态。地址中的组件名可用于分享同一示例。
+
+- `pnpm build:gallery` 检查类型并将静态预览写到 `gallery-dist/`。组件包的构建命令仍为 `pnpm build`，输出到 `dist/`。
+- `pnpm test:gallery` 构建后在本机 5183 端口运行桌面与窄屏回归。需要 Chromium，可用 `pnpm exec playwright install chromium` 安装或通过 `GALLERY_CHROMIUM` 指定可执行文件。
+- 预览直接读取 `src/theme.ts` 的组件和 `src/index.css`。添加组件时在 `gallery/demos.tsx` 登记同名示例，并在 `gallery/gallery.spec.ts` 补充交互测试。目录类型和路由测试会检查遗漏的组件。

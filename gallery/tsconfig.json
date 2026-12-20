@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "types": ["vite/client", "node"],
+    "resolveJsonModule": true,
+    "noUnusedParameters": true
+  },
+  "include": ["../src", "./**/*.ts", "./**/*.tsx"]
+}

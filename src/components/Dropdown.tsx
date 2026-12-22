@@ -43,6 +43,7 @@ export function Dropdown({
 }: DropdownProps) {
   return (
     <select
+      data-papercut-select=""
       className={`select rounded-none border-0 border-b-[1.5px] border-[color:var(--color-papercut-ink)] bg-base-100 text-sm text-base-content focus:outline-none focus:ring-2 focus:ring-primary/60 ${WIDTH_CLASS[width]} ${className ?? ''}`}
       value={value}
       onChange={(event) => onChange(event.target.value)}

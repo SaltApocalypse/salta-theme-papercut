@@ -287,6 +287,7 @@ function Menus() {
   )
 }
 function Panels() {
+  const [revision, replay] = useState(0)
   const [active, set] = useState(true)
   const [tape, stick] = useState(true),
     [tilt, rotate] = useState(true),
@@ -297,6 +298,7 @@ function Panels() {
       controls={
         <>
           <Flag label="Active" value={active} set={set} />
+          <button className="minor" onClick={() => replay((n) => n + 1)}>Replay content</button>
           <Flag label="Tape" value={tape} set={stick} />
           <Flag label="Tilt" value={tilt} set={rotate} />
           <Flag label="Layered" value={layered} set={layer} />
@@ -310,12 +312,13 @@ function Panels() {
         (tilt ? '' : ' tilt={false}') +
         (layered ? '' : ' layered={false}') +
         (highlight ? ' highlight' : '') +
-        '>Field notes</Panel>'
+        '><div data-salta-motion="content">Field notes</div></Panel>'
       }
     >
       <Panel active={active} tape={tape} tilt={tilt} layered={layered} highlight={highlight}>
-        <div className="note-body">
+        <div key={revision} className="note-body" data-salta-motion="content">
           <b>Field notes</b>
+          {active && <div aria-hidden data-salta-motion="focus" className="h-px bg-primary opacity-0" />}
           <p>New observations are ready for review.</p>
         </div>
       </Panel>

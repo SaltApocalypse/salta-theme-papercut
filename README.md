@@ -11,7 +11,7 @@ TeririBlocks 主题同人游戏视觉设计系统（浅色 / 深色，基于 **T
 ```json
 {
   "dependencies": {
-    "@salta/theme-papercut": "github:SaltApocalypse/salta-theme-papercut#v0.4.0"
+    "@salta/theme-papercut": "github:SaltApocalypse/salta-theme-papercut#v0.5.0"
   }
 }
 ```
@@ -120,3 +120,21 @@ salta-theme-papercut/
 - `pnpm build:gallery` 检查类型并将静态预览写到 `gallery-dist/`。组件包的构建命令仍为 `pnpm build`，输出到 `dist/`。
 - `pnpm test:gallery` 构建后在本机 5183 端口运行桌面与窄屏回归。需要 Chromium，可用 `pnpm exec playwright install chromium` 安装或通过 `GALLERY_CHROMIUM` 指定可执行文件。
 - 预览直接读取 `src/theme.ts` 的组件和 `src/index.css`。添加组件时在 `gallery/demos.tsx` 登记同名示例，并在 `gallery/gallery.spec.ts` 补充交互测试。目录类型和路由测试会检查遗漏的组件。
+
+## 交互动效
+
+内容以纸片回弹方式进入，焦点线从中间展开。原生下拉选择器和开关自带反馈，日夜配色通用。在 `data-theme="papercut"` 或 `data-theme="papercut-dark"` 内，可在现有元素上使用以下属性。开启系统减少动态效果时，内容直接显示。
+
+| 属性 | 用途 |
+| --- | --- |
+| `data-salta-motion="content"` | 内容挂载或切换 |
+| `data-salta-motion="media"` | 图片加载完成后淡入 |
+| `data-salta-motion="focus"` | 用于静止时透明的水平焦点线 |
+| `data-salta-motion="indicator"` | 选中标记纵向展开 |
+
+```tsx
+<div key={pageId} data-salta-motion="content">{description}</div>
+<img src={url} data-salta-motion={loaded ? 'media' : undefined} alt={title} />
+```
+
+仅为需要重新入场的展示内容设置 `key`。输入框、播放器和 iframe 等需要保留状态的元素应保持挂载。

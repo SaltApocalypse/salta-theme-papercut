@@ -1,3 +1,7 @@
+@import "./motion.css" layer(components);
+/* 让 Tailwind 扫描与当前样式同版本的组件，包括本地联调时的构建产物。 */
+@source "../dist";
+
 /* =====================================================================
  * @salta/theme-papercut —— TeririBlocks 视觉设计系统（浅色 / 深色）
  *

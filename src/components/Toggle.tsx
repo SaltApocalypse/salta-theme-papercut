@@ -19,7 +19,7 @@ export function Toggle({ checked, onChange, disabled, className, ...rest }: Togg
       aria-checked={checked}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative h-5 w-10 shrink-0 rounded-none border-0 border-l-[1.5px] border-t-[1.5px] border-[color:var(--color-papercut-ink)] transition-colors duration-150 ${
+      className={`relative h-5 w-10 shrink-0 rounded-none border-0 border-l-[1.5px] border-t-[1.5px] border-[color:var(--color-papercut-ink)] motion-safe:transition-colors motion-safe:duration-150 ${
         checked ? 'bg-primary' : 'bg-base-300'
       } ${disabled ? 'cursor-not-allowed opacity-50 saturate-50' : 'cursor-pointer'} ${className ?? ''}`}
       {...rest}
@@ -27,7 +27,8 @@ export function Toggle({ checked, onChange, disabled, className, ...rest }: Togg
       {/* 滑块：方形纸片（显式 left/top 定位，不用 transform，杜绝方向漂移） */}
       <span
         aria-hidden
-        className={`absolute top-[2px] size-4 rounded-none border-0 border-l-[1.5px] border-t-[1.5px] border-[color:var(--color-papercut-ink)] bg-base-100 transition-all duration-150 ${
+        data-papercut-thumb=""
+        className={`absolute top-[2px] size-4 rounded-none border-0 border-l-[1.5px] border-t-[1.5px] border-[color:var(--color-papercut-ink)] bg-base-100 ${
           checked ? 'left-[20px]' : 'left-[2px]'
         }`}
       />

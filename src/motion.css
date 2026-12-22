@@ -1,0 +1,59 @@
+/* 通用反馈只作用于标记的节点，宿主决定何时挂载或切换内容。 */
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-theme="papercut"], [data-theme="papercut-dark"]) [data-salta-motion="content"] {
+    animation: papercut-content-in 280ms cubic-bezier(.22, 1.48, .46, 1) backwards;
+  }
+
+  :is([data-theme="papercut"], [data-theme="papercut-dark"]) [data-salta-motion="media"] {
+    animation: papercut-media-in 350ms ease-out;
+  }
+
+  :is([data-theme="papercut"], [data-theme="papercut-dark"]) [data-salta-motion="focus"] {
+    transform-origin: center;
+    animation: papercut-focus-line 440ms ease-out;
+  }
+
+  :is([data-theme="papercut"], [data-theme="papercut-dark"]) [data-salta-motion="indicator"] {
+    animation: papercut-indicator 220ms cubic-bezier(.22, 1.48, .46, 1);
+  }
+}
+
+@keyframes papercut-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) rotate(-0.8deg) scale(.985);
+  }
+}
+
+@keyframes papercut-media-in {
+  from {
+    opacity: 0;
+    transform: scale(.98);
+  }
+}
+
+@keyframes papercut-focus-line {
+  0% { opacity: 0; transform: scaleX(0); }
+  60% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; }
+}
+
+@keyframes papercut-indicator {
+  from { transform: scaleY(0); }
+}
+
+/* 保留原生选择器与滑块的定位方式。 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-papercut-select] {
+    transition: translate 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  [data-papercut-select]:open {
+    translate: 0 -2px;
+    box-shadow: 0 2px var(--color-papercut-ink);
+  }
+
+  [data-papercut-thumb] {
+    transition: left 150ms cubic-bezier(.22, 1.48, .46, 1);
+  }
+}

@@ -96,3 +96,17 @@ test('mobile menu and component-specific controls', async ({ page }) => {
   await page.getByLabel('Variant').selectOption('success')
   await expect(page.locator('.target button')).toHaveCSS('background-color', 'rgb(34, 197, 94)')
 })
+
+test('面板可独立重播内容，减少动态效果时不播放', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/#Panel')
+  const content = page.locator('[data-preview] [data-salta-motion="content"]')
+  const replay = page.getByRole('button', { name: 'Replay content' })
+  await expect(content).toHaveCSS('animation-name', /content-in/)
+  await expect(content.locator('[data-salta-motion="focus"]')).toHaveCSS('animation-name', /focus-line/)
+  await replay.click()
+  await expect(replay).toBeFocused()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(content).toHaveCSS('animation-name', 'none')
+  await expect(content).toBeVisible()
+})
